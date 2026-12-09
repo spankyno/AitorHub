@@ -604,8 +604,7 @@ export const LINKS: LinkItem[] = [
     description:
       'Entrenamiento mecanografía con estadísticas por usuario',
     category: 'game',
-    icon: Keyboard,
-    isExternal: true,
+    icon: Keyboard,    
   },
   {
     id: 'geochallenge',
@@ -614,8 +613,7 @@ export const LINKS: LinkItem[] = [
     description:
       'Juego geografía mundial: países, capitales, ríos, provincias y accidentes',
     category: 'game',
-    icon: MapIcon,
-    isExternal: true,
+    icon: MapIcon,    
   },
   {
     id: 'dropzone',
@@ -624,8 +622,7 @@ export const LINKS: LinkItem[] = [
     description:
       'Comparte archivos entre dispositivos por Wifi con WebRTC cifrado',
     category: 'files',
-    icon: HardDriveUpload,
-    isExternal: true,
+    icon: HardDriveUpload,    
   },
   {
     id: 'colorlab',
@@ -634,8 +631,7 @@ export const LINKS: LinkItem[] = [
     description:
       'Laboratorio profesional de color',
     category: 'files',
-    icon: Palette,
-    isExternal: true,
+    icon: Palette,    
   },
   {
     id: 'combina',
@@ -644,8 +640,7 @@ export const LINKS: LinkItem[] = [
     description:
       'Genera documentos pdf combinando datos',
     category: 'office',
-    icon: FileText,
-    isExternal: true,
+    icon: FileText,    
   }
 ];
 /** Categorías con al menos una herramienta, de más a menos herramientas: es el orden de los chips. */
