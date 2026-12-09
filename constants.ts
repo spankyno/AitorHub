@@ -621,7 +621,7 @@ export const LINKS: LinkItem[] = [
     url: 'https://dropzone-kalbo.vercel.app/',
     description:
       'Comparte archivos entre dispositivos por Wifi con WebRTC cifrado',
-    category: 'files',
+    category: 'tool',
     icon: HardDriveUpload,    
   },
   {
@@ -630,7 +630,7 @@ export const LINKS: LinkItem[] = [
     url: 'https://colorlab-kalbo.vercel.app/',
     description:
       'Laboratorio profesional de color',
-    category: 'files',
+    category: 'tool',
     icon: Palette,    
   },
   {
