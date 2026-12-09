@@ -30,7 +30,9 @@ import {
   GlobeLock,
   DatabaseCheck,
   PencilRuler,
-  SixteenthNotes
+  SixteenthNotes,
+  Keyboard,
+  Palette
 } from 'lucide-react';
 import { LINK_CATEGORIES, type LinkCategory, type LinkItem } from './types';
 
@@ -594,6 +596,56 @@ export const LINKS: LinkItem[] = [
       'Compara textos, archivos y carpetas para detectar diferencias',
     category: 'tool',
     icon: FileText,
+  },
+{
+    id: 'typewrite',
+    title: 'Type Master',
+    url: 'https://typemaster-chi.vercel.app/',
+    description:
+      'Entrenamiento mecanografía con estadísticas por usuario',
+    category: 'game',
+    icon: Keyboard,
+    isExternal: true,
+  },
+  {
+    id: 'geochallenge',
+    title: 'Geo-Challenge',
+    url: 'https://geochallenge.pages.dev/',
+    description:
+      'Juego geografía mundial: países, capitales, ríos, provincias y accidentes',
+    category: 'game',
+    icon: MapIcon,
+    isExternal: true,
+  },
+  {
+    id: 'dropzone',
+    title: 'Drop Zone',
+    url: 'https://dropzone-kalbo.vercel.app/',
+    description:
+      'Comparte archivos entre dispositivos por Wifi con WebRTC cifrado',
+    category: 'files',
+    icon: HardDriveUpload,
+    isExternal: true,
+  },
+  {
+    id: 'colorlab',
+    title: 'Color Lab',
+    url: 'https://colorlab-kalbo.vercel.app/',
+    description:
+      'Laboratorio profesional de color',
+    category: 'files',
+    icon: Palette,
+    isExternal: true,
+  },
+  {
+    id: 'combina',
+    title: 'Document CombinAitor',
+    url: 'https://document-combinaitor.vercel.app/',
+    description:
+      'Genera documentos pdf combinando datos',
+    category: 'office',
+    icon: FileText,
+    isExternal: true,
   }
 ];
 /** Categorías con al menos una herramienta, de más a menos herramientas: es el orden de los chips. */
