@@ -641,6 +641,38 @@ export const LINKS: LinkItem[] = [
       'Genera documentos pdf combinando datos',
     category: 'office',
     icon: FileText,    
+  },
+{
+    id: 'geojsonstudio',
+    title: 'GeoJSON Studio',
+    url: 'https://geojson-studio.pages.dev/',
+    description: 'Visor cartográfico para inspección de geometrías GeoJSON',
+    category: 'navigation',
+    icon: MapPin,
+  },
+{
+    id: 'perfilaltim',
+    title: 'Perfil de elevación',
+    url: 'https://perfil-elevacion.pages.dev/',
+    description: 'Genera, analiza, compara y exporta perfiles altimétricos a partir de MDT',
+    category: 'navigation',
+    icon: MapPin,
+  },
+{
+    id: 'radardesastres',
+    title: 'Radar Global de Catástrofes',
+    url: 'https://global-disaster-radar.vercel.app/',
+    description: 'Representación interactiva de catástrofes',
+    category: 'navigation',
+    icon: MapPin,
+  },
+{
+    id: 'mapaitor',
+    title: 'MapAitor',
+    url: 'https://mapaitor.pages.dev/',
+    description: 'Genera y comparte mapas con estilos personalizados',
+    category: 'navigation',
+    icon: MapPin,
   }
 ];
 /** Categorías con al menos una herramienta, de más a menos herramientas: es el orden de los chips. */
