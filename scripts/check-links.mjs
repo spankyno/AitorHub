@@ -12,15 +12,52 @@ const BLOCKED_STATUSES = new Set([401, 403, 429]);
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Petición siguiendo redirecciones a mano y guardando las cookies de cada host,
+// como haría un navegador. Sin esto, las apps con Clerk en modo desarrollo
+// (visor-gpx, renombraitor, planificador-de-gastos) entran en bucle: la app
+// redirige al handshake de Clerk, Clerk devuelve a la app fijando cookies de
+// sesión, y como fetch no las guarda ni las reenvía, la app vuelve a redirigir
+// al handshake hasta agotar el límite («redirect count exceeded»).
+// Las cookies solo viven durante la comprobación de esa URL y solo se envían
+// al host que las fijó.
 const request = async (url, method, timeoutMs) => {
-  const response = await fetch(url, {
-    method,
-    redirect: 'follow',
-    signal: AbortSignal.timeout(timeoutMs),
-    headers: { 'user-agent': USER_AGENT, accept: 'text/html,application/xhtml+xml,*/*;q=0.8' },
-  });
-  await response.body?.cancel().catch(() => {}); // solo importa el estado, no el cuerpo
-  return response;
+  const jar = new Map(); // host -> Map(nombre -> valor)
+  let current = url;
+  let currentMethod = method;
+
+  for (let hop = 0; hop <= 10; hop++) {
+    const { host } = new URL(current);
+    const cookies = jar.get(host);
+    const response = await fetch(current, {
+      method: currentMethod,
+      redirect: 'manual',
+      signal: AbortSignal.timeout(timeoutMs),
+      headers: {
+        'user-agent': USER_AGENT,
+        accept: 'text/html,application/xhtml+xml,*/*;q=0.8',
+        ...(cookies?.size
+          ? { cookie: [...cookies].map(([name, value]) => `${name}=${value}`).join('; ') }
+          : {}),
+      },
+    });
+
+    for (const setCookie of response.headers.getSetCookie?.() ?? []) {
+      const pair = setCookie.split(';', 1)[0];
+      const eq = pair.indexOf('=');
+      if (eq <= 0) continue;
+      if (!jar.has(host)) jar.set(host, new Map());
+      jar.get(host).set(pair.slice(0, eq).trim(), pair.slice(eq + 1).trim());
+    }
+
+    const location = response.headers.get('location');
+    await response.body?.cancel().catch(() => {}); // solo importa el estado, no el cuerpo
+    if (response.status < 300 || response.status >= 400 || !location) {
+      return { status: response.status, url: current };
+    }
+    if (response.status === 303) currentMethod = 'GET';
+    current = new URL(location, current).href;
+  }
+  throw new Error('demasiadas redirecciones (bucle)');
 };
 
 /**
