@@ -32,7 +32,14 @@ export const checkUrl = async (url, { timeoutMs = 20_000, retries = 2, retryDela
   for (let attempt = 0; attempt <= retries; attempt++) {
     if (attempt > 0) await sleep(retryDelayMs * attempt);
     try {
-      let response = await request(url, 'HEAD', timeoutMs);
+      let response;
+      try {
+        response = await request(url, 'HEAD', timeoutMs);
+      } catch {
+        // Algunos hosts cortan la conexión ante un HEAD (fetch lanza TypeError)
+        // aunque la página exista: se confirma con GET antes de darla por caída.
+        response = await request(url, 'GET', timeoutMs);
+      }
       // Muchos servidores rechazan HEAD (o responden distinto): se confirma con GET.
       if (response.status >= 400) response = await request(url, 'GET', timeoutMs);
 
@@ -49,8 +56,14 @@ export const checkUrl = async (url, { timeoutMs = 20_000, retries = 2, retryDela
       result = { url, level: 'fail', status, note: `HTTP ${status}` };
       if (status < 500) return result; // 404, 410…: no tiene sentido reintentar
     } catch (error) {
-      const reason = error?.cause?.code ?? error?.name ?? 'error de red';
-      result = { url, level: 'fail', status: null, note: reason === 'TimeoutError' ? 'timeout' : String(reason) };
+      // El detalle útil va en error.cause (ECONNRESET, ENOTFOUND, UND_ERR_…);
+      // error.name a secas es «TypeError» y no dice nada en la incidencia.
+      const cause = error?.cause;
+      const reason =
+        error?.name === 'TimeoutError'
+          ? 'timeout'
+          : [cause?.code, cause?.message ?? error?.message].filter(Boolean).join(': ') || 'error de red';
+      result = { url, level: 'fail', status: null, note: String(reason) };
     }
   }
   return result;
@@ -93,6 +106,9 @@ const main = async () => {
   const options = {
     retries: Number(process.env.LINKCHECK_RETRIES ?? 2),
     timeoutMs: Number(process.env.LINKCHECK_TIMEOUT_MS ?? 20_000),
+    // Es un job mensual: esperar 5 s y 10 s entre reintentos no cuesta nada
+    // y evita dar por caído un host con un corte momentáneo.
+    retryDelayMs: 5_000,
   };
   console.log(`Comprobando ${targets.length} URLs…`);
   const results = await mapPool(targets, 6, async (target) => ({ ...target, ...(await checkUrl(target.url, options)) }));
