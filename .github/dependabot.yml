@@ -8,8 +8,19 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
+      # react y react-dom deben ir siempre en la misma versión exacta:
+      # actualizar uno solo rompe el prerender («Incompatible React versions»).
+      react:
+        patterns:
+          - react
+          - react-dom
+      # Solo minor/patch en grupo: un major de Vite/Tailwind/TypeScript es una
+      # migración y debe llegar en su propio PR, no mezclado con otros seis.
       dev-tooling:
         dependency-type: development
+        update-types:
+          - minor
+          - patch
   - package-ecosystem: github-actions
     directory: /
     schedule:
