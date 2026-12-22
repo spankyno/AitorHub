@@ -7,6 +7,12 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # Sin saltos mayores automáticos: un major de Vite/TypeScript es una
+    # migración que se hace a mano y probada, no por PR de Dependabot.
+    # Los avisos de seguridad siguen llegando aunque sean mayores.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       # react y react-dom deben ir siempre en la misma versión exacta:
       # actualizar uno solo rompe el prerender («Incompatible React versions»).
@@ -25,3 +31,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
