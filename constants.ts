@@ -32,7 +32,8 @@ import {
   PencilRuler,
   SixteenthNotes,
   Keyboard,
-  Palette
+  Palette,
+  Wrench
 } from 'lucide-react';
 import { LINK_CATEGORIES, type LinkCategory, type LinkItem } from './types';
 
@@ -673,6 +674,42 @@ export const LINKS: LinkItem[] = [
     description: 'Genera y comparte mapas con estilos personalizados',
     category: 'navigation',
     icon: MapPin,
+  },
+  {
+    id: 'devtools',
+    title: 'DevTools',
+    url: 'https://devtools-dgh.pages.dev/',
+    description:
+      'Caja de herramientas para desarrolladores: 126 utilidades que funcionan en tu navegador, también sin conexión.',
+    category: 'tool',
+    icon: Wrench,
+  },
+  {
+    id: 'separaitor',
+    title: 'SeparAitor',
+    url: 'https://separaitor.vercel.app/',
+    description:
+      'Separa la voz y la música de una canción en tu navegador: karaoke y acapella, sin subir el archivo.',
+    category: 'multimedia',
+    icon: SixteenthNotes,
+  },
+  {
+    id: 'lector-qr',
+    title: 'Lector QR',
+    url: 'https://qr-pro-online.vercel.app/',
+    description:
+      'Lee y genera códigos QR con revisión de seguridad antes de abrir nada. Todo en tu navegador, sin cuenta.',
+    category: 'tool',
+    icon: QrCode,
+  },
+  {
+    id: 'excel-repair-text',
+    title: 'Excel Repair Text',
+    url: 'https://excel-repair-text.vercel.app/',
+    description:
+      'Repara hojas de cálculo defectuosas y convierte los textos que parecen números en números reales.',
+    category: 'office',
+    icon: FileSpreadsheet,
   }
 ];
 /** Categorías con al menos una herramienta, de más a menos herramientas: es el orden de los chips. */
